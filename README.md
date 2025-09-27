@@ -1,16 +1,19 @@
 # majdhomwork
 
-A new Flutter project.
+تطبيق Flutter لتجربة وإدارة الفنانين 🎨
+تم تطوير هذا المشروع لأغراض تعليمية وتجريبية باستخدام لغة <Dart> وبيئة <flutter>.
+## 👨‍💻 المبرمج
+- **مجد عبد الرقيب العزعزي**
 
-## Getting Started
+## 🚀 مميزات المشروع
+- تسجيل الدخول.
+- إضافة / تعديل / حذف بيانات الفنانين.
+- تصميم واجهة حديثة باستخدام Flutter.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📱 المتطلبات
+- تثبيت [Flutter](https://flutter.dev).
+- محرر مثل VS Code أو Android Studio.
+- تشغيل الأوامر:
+  ```bash
+  flutter pub get
+  flutter run
