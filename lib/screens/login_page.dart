@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'artist_management_page.dart';
+import 'ideas_home_page.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -7,112 +7,67 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
 
   void _login() {
     if (_formKey.currentState!.validate()) {
-      if (_usernameController.text == 'majd' &&
-          _passwordController.text == '1234') {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => ArtistManagementPage()),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('اسم المستخدم أو كلمة المرور غير صحيحة'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
+      // تحقق بسيط: أي بيانات يتم قبولها (ممكن لاحقاً تضيف Firebase أو DB)
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => IdeasHomePage()),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.blue[50],
-      body: Center(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(20),
-          child: Card(
-            elevation: 8,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(30),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.person, size: 80, color: Colors.blue),
-                    SizedBox(height: 20),
-                    Text(
-                      'تسجيل الدخول',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.blue[800],
-                      ),
-                    ),
-                    SizedBox(height: 30),
-                    TextFormField(
-                      controller: _usernameController,
-                      decoration: InputDecoration(
-                        labelText: 'اسم المستخدم',
-                        prefixIcon: Icon(Icons.person),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      validator: (value) =>
-                          value!.isEmpty ? 'يرجى إدخال اسم المستخدم' : null,
-                    ),
-                    SizedBox(height: 20),
-                    TextFormField(
-                      controller: _passwordController,
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        labelText: 'كلمة المرور',
-                        prefixIcon: Icon(Icons.lock),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      validator: (value) =>
-                          value!.isEmpty ? 'يرجى إدخال كلمة المرور' : null,
-                    ),
-                    SizedBox(height: 30),
-                    ElevatedButton(
-                      onPressed: _login,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        minimumSize: Size(double.infinity, 50),
-                      ),
-                      child: Text(
-                        'دخول',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 20),
-                    Text(
-                      'استخدم: majd / 1234',
-                      style: TextStyle(color: Colors.grey[600], fontSize: 12),
-                    ),
-                  ],
+      appBar: AppBar(title: Text("تسجيل الدخول")),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: _usernameController,
+                decoration: InputDecoration(
+                  labelText: "اسم المستخدم",
+                  border: OutlineInputBorder(),
                 ),
+                validator: (value) =>
+                    value == null || value.isEmpty ? "أدخل اسم المستخدم" : null,
               ),
-            ),
+              SizedBox(height: 16),
+              TextFormField(
+                controller: _passwordController,
+                decoration: InputDecoration(
+                  labelText: "كلمة المرور",
+                  border: OutlineInputBorder(),
+                ),
+                obscureText: true,
+                validator: (value) =>
+                    value == null || value.isEmpty ? "أدخل كلمة المرور" : null,
+              ),
+              SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: _login,
+                child: Text("دخول"),
+              ),
+            ],
           ),
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 }
